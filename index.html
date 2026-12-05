@@ -28,28 +28,41 @@
     "name": "Rapid Volt",
     "url": "https://www.rapid-volt.com",
     "telephone": "+971555778653",
-    "address": { "@type": "PostalAddress", "addressLocality": "993V+GM9 police station - opposite of Al Gharb - Al Mussalla - Hay Al Gharb - Sharjah", "addressCountry": "AE" }
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "993V+GM9 police station - opposite of Al Gharb - Al Mussalla - Hay Al Gharb",
+      "addressLocality": "Sharjah",
+      "addressCountry": "AE"
+    }
   }
   </script>
 </head>
 <body class="is-loading">
+  <!-- Safety net: if a script fails or stalls, reveal the page anyway -->
+  <script>
+    (function () {
+      function reveal() {
+        document.body.classList.remove('is-loading');
+        var p = document.getElementById('preloader');
+        if (p) p.style.display = 'none';
+      }
+      setTimeout(reveal, 4000);
+      window.addEventListener('error', reveal);
+      window.addEventListener('unhandledrejection', reveal);
+    })();
+  </script>
+
   <a class="skip" href="#main">Skip to content</a>
 
   <!-- preloader -->
   <div class="preloader" id="preloader" aria-hidden="true">
-<<<<<<< HEAD
     <div class="pre-panels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="pre-grid" aria-hidden="true"></div>
     <div class="pre-glow" aria-hidden="true"></div>
 
     <div class="pre-top mono">
-      <span class="pre-brand">Rapid Volt — Dubai, UAE</span>
+      <span class="pre-brand">Rapid Volt — sharjah, UAE</span>
       <span class="pre-status" id="pre-status"><i></i>Initialising</span>
-=======
-    <div class="pre-top">
-      <span class="mono">Rapid Volt — sharjah, UAE</span>
-      <span class="mono">Electrical supply · sharjah</span>
->>>>>>> 0e81507a1b4fab33fcb26f293b0b232ae2de174f
     </div>
 
     <div class="pre-center">
@@ -589,5 +602,18 @@
   <script src="assets/js/rv-data.js"></script>
   <script src="assets/js/rv-lusion.js" defer></script>
   <script type="module" src="assets/js/rv-site.js"></script>
+
+  <!-- Jump to the #hash target (e.g. #studio) once the loading screen has finished -->
+  <script>
+    window.addEventListener('load', function () {
+      if (!location.hash) return;
+      var target = document.querySelector(location.hash);
+      if (target) {
+        setTimeout(function () {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 1500);
+      }
+    });
+  </script>
 </body>
 </html>
